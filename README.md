@@ -104,9 +104,16 @@ We can now run a Python file to take data from the RealSense camera and publish 
 you will eventually create a subscriber node that will subscribe to this topic and use the camera data to 
 calculate and deliver control inputs for the car.
 
-First, run the Python script to publish to the topic `/camera/color/image_raw`.
+First, build the package and source your workspace:
 ```
-python3 ros_stream.py
+cd ~/moveit_setup_assistant_ws
+colcon build --packages-select robo_realsense
+source install/setup.bash
+```
+
+Then run the node to publish to the topic `/camera/color/image_raw`.
+```
+ros2 run robo_realsense ros_stream
 ```
 
 Next, check that the topic shows up in the list of topics in Ros2, and then echo the data to make sure that the topic 
